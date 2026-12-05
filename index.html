@@ -110,7 +110,7 @@
 
   <script>
     const GROUPS = [
-      { title: '化学を学ぶ', apps: ['alkane', 'ionic', 'genkai', 'stereo', 'resonance', 'orgobingo', 'orgorush', 'elementbingo'] },
+      { title: '化学を学ぶ', apps: ['alkane', 'ionic', 'genkai', 'stereo', 'resonance', 'orgobingo', 'orgorush', 'elementbingo', 'ioniccomp', 'alkanecomp', 'orgocomp'] },
       { title: '授業を支える', apps: ['sekigae'] },
       { title: '化学・教材ツール', apps: ['copype', 'pdfcrop', 'pdfboard'] },
     ];
@@ -226,6 +226,48 @@
           ['assets/elementbingo-4.jpg', '元素名モードの表示'],
           ['assets/elementbingo-5.jpg', '番号付きモードの表示'],
           ['assets/elementbingo-6.jpg', 'デッキ（出題データ）の設定'],
+        ],
+      },
+      ioniccomp: {
+        name: 'イオンコンペ',
+        desc: 'イオン式・イオン名と、化合物の組成式・名称を対戦形式で練習するアプリ。クラスコンペは最大50人、メイトマッチは2〜4人で、参加コードやQRコードで参加できます。出題はイオン／化合物、難易度はやさしめ・ややむず・錯のみから選べ、錯イオンのON/OFFも切り替えられます。イオン式は専用キーボードで入力して解答します。',
+        tags: ['イオン', '組成式', '対戦'],
+        app: 'https://ionicformulacompetition-lite.koichem.workers.dev/',
+        shots: [
+          ['assets/ioniccomp-1.jpg', 'イオンコンペのトップ画面'],
+          ['assets/ioniccomp-2.jpg', 'メイトマッチの作成（出題・難易度の設定）'],
+          ['assets/ioniccomp-3.jpg', 'ロビー（参加コードとQRコードで参加）'],
+          ['assets/ioniccomp-4.jpg', 'イオン式を専用キーボードで入力する問題'],
+          ['assets/ioniccomp-5.jpg', '最終結果とランキング'],
+          ['assets/ioniccomp-6.jpg', '問題別の結果（正解の式と名前で復習）'],
+        ],
+      },
+      alkanecomp: {
+        name: 'アルカンコンペ',
+        desc: 'アルカンの命名を対戦形式で練習するアプリ。クラスコンペと2〜4人のメイトマッチがあり、参加コードやQRコードで参加できます。遊び方は「並べる」「名付ける」「ランダム」から選べ、難易度やアルコールの出題も設定できます。「名付ける」では、グリッドに表示された構造を見て、位置番号・置換基・主鎖のパーツを組み合わせて名前を作ります。',
+        tags: ['有機化学', 'アルカン', '対戦'],
+        app: 'https://alkanecompetition.koichem.workers.dev/',
+        shots: [
+          ['assets/alkanecomp-1.jpg', 'アルカンコンペのトップ画面'],
+          ['assets/alkanecomp-2.jpg', 'メイトマッチの作成（遊び方・難易度の設定）'],
+          ['assets/alkanecomp-3.jpg', 'ロビー（参加コードとQRコードで参加）'],
+          ['assets/alkanecomp-4.jpg', '「名付ける」の問題（構造を見て名前を組み立てる）'],
+          ['assets/alkanecomp-5.jpg', '最終結果とランキング'],
+          ['assets/alkanecomp-6.jpg', '全解答確認（各問の構造と正解の名前）'],
+        ],
+      },
+      orgocomp: {
+        name: 'オルゴコンペ',
+        desc: '有機化合物の名前・構造・性質を対戦形式で練習するアプリ。クラスコンペは最大50人、メイトマッチは2〜4人で、参加コードやQRコードで参加できます。モードは四択・ワンペア・ツーペア。出題範囲（脂肪族炭化水素・脂肪族官能基・芳香族炭化水素・芳香族官能基）と、出題方向（名前→構造、構造→名前、性質→名前、性質→構造）を選べます。',
+        tags: ['有機化学', '構造式', '対戦'],
+        app: 'https://orgocompetition.koichem.workers.dev/',
+        shots: [
+          ['assets/orgocomp-1.jpg', 'オルゴコンペのトップ画面'],
+          ['assets/orgocomp-2.jpg', 'メイトマッチの作成（モード・出題範囲・出題方向の設定）'],
+          ['assets/orgocomp-3.jpg', 'ロビー（参加コードとQRコードで参加）'],
+          ['assets/orgocomp-4.jpg', '四択の問題（構造式から名前を当てる）'],
+          ['assets/orgocomp-5.jpg', '正解時の表示（名前から構造を当てる問題）'],
+          ['assets/orgocomp-6.jpg', '最終結果とランキング、問題別の復習'],
         ],
       },
       sekigae: {
