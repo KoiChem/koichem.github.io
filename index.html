@@ -3,394 +3,655 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
-  <meta name="description" content="KoiChemが公開している化学学習・授業向けWebアプリの紹介ページです。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231f3a75'/%3E%3Cpath d='M10 22h20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>KoiChem Web Apps | 化学学習・授業向けWebアプリ</title>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="高校化学の練習、分子や結晶の観察、クラス対戦、ビンゴ、教材作り。目的や単元から探せるKoiChemのWebアプリ集です。">
+  <title>KoiChem | 高校化学のアプリ図鑑</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 12L19 4 33 12V28L19 36 5 28Z' fill='none' stroke='%231f3a75' stroke-width='4'/%3E%3Ccircle cx='33' cy='12' r='6' fill='%23178b88'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
-      color: #1e2a38;
-      background: #f7f4ec;
-      --ink: #1e2a38;
-      --muted: #5d6874;
-      --line: #e1dbcc;
-      --paper: #fffefb;
-      --accent: #2a4d9b;
-      --accent-dark: #1f3a75;
-      --accent-pale: #e3eaf7;
-      --shadow: 0 10px 28px rgb(30 42 56 / 8%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+      --navy:#203e75; --ink:#172e4a; --quiet:#485c70; --paper:#f7f5ef;
+      --line:#dddcd5; --white:#fffefb;
+      color:var(--ink); background:var(--paper); line-height:1.55;
     }
-    * { box-sizing: border-box; }
-    body {
-      min-width: 320px;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 10% 0%, rgb(42 77 155 / 8%), transparent 34rem),
-        #f7f4ec;
+    * { box-sizing:border-box }
+    body,h1,h2,h3,p,ul,figure { margin:0 }
+    body { background:linear-gradient(#edf2f5, transparent 17rem) }
+    button,input { font:inherit; color:inherit }
+    button,a { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+    button { padding:0; background:none; border:0; cursor:pointer }
+    a { color:var(--navy); text-underline-offset:3px }
+    img,svg { display:block }
+    [hidden] { display:none!important }
+    :focus-visible { outline:3px solid #b35a09; outline-offset:3px }
+    .wrap { width:min(1160px,100% - 64px); margin:auto; padding:32px 0 54px }
+    .masthead,.identity,.wordmark,.search,.group-title,.tools,.actions,.btn,.modal-head,.paging,.footer,.results {
+      display:flex; align-items:center;
     }
-    .page { width: min(1160px, 100% - 40px); margin: 0 auto; padding: 42px 0 64px; }
-    .masthead {
-      display: flex; align-items: center; gap: 16px; margin: 6px 0 8px;
-      color: var(--accent-dark); font-size: clamp(30px, 4.4vw, 44px); font-weight: 800;
-      letter-spacing: .06em; text-transform: uppercase; line-height: 1.2;
-    }
-    .masthead::before { width: 40px; height: 5px; border-radius: 3px; background: var(--accent); content: ""; flex: 0 0 auto; }
-    .group { margin-top: 40px; }
-    .group-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
-    .group-number { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-    h2 { margin: 0; font-size: 19px; line-height: 1.4; }
-    .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-    @media (max-width: 820px) { .app-grid { grid-template-columns: 1fr; } }
+    .masthead,.modal-head,.paging,.footer,.results { justify-content:space-between; gap:12px }
+    .identity { gap:20px }
+    .wordmark { gap:8px; font:800 2.15rem/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:-.045em; color:var(--navy) }
+    .wordmark svg { width:1.18em; height:1.18em }
+    h1 { color:var(--ink); font-size:1.1rem; font-weight:650; letter-spacing:.04em }
+    .search { gap:10px; width:min(36%,365px); background:var(--white); border:1px solid #bbc7d2; border-radius:12px; padding:0 14px; color:var(--quiet) }
+    .search:focus-within { outline:3px solid #42629d; outline-offset:2px }
+    .search svg { width:20px; flex:none }
+    .search input { background:transparent; padding:0; width:100%; min-width:0; border:0; min-height:46px; font-size:1rem; color:var(--ink); outline:none }
+    .search input::placeholder { color:#657585; font-size:.91rem }
+    .filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:24px 0 0 }
+    .filters button { display:flex; gap:7px; align-items:center; justify-content:center; min-height:46px; padding:6px 3px; color:var(--navy); background:var(--white); border:1px solid #cbd3d8; border-radius:10px; font-size:.95rem; font-weight:650 }
+    .filters button[aria-pressed=true] { background:var(--navy); color:white; border-color:var(--navy) }
+    .count { font-size:.8rem; line-height:1.6; padding:0 6px; border-radius:6px; font-variant-numeric:tabular-nums; background:#e9eff5 }
+    [aria-pressed=true] .count { background:#ffffff26 }
+    .results { color:var(--quiet); font-size:.94rem; flex-wrap:wrap; gap:4px; margin-top:14px }
+    .results:has(button[hidden]) { margin:0 }
+    .clear { padding:6px 0; min-height:44px; text-decoration:underline; text-underline-offset:.22em; color:var(--navy); font-weight:650 }
+    .empty { padding:54px 12px; text-align:center; color:var(--quiet) }
+    .empty strong { display:block; margin-bottom:6px; color:var(--ink); font-size:1.1rem }
+    .group { margin-top:38px; --accent:#245281 }
+    .group:nth-child(2) { --accent:#18716b }
+    .group:nth-child(3) { --accent:#9c502e }
+    .group:nth-child(4) { --accent:#755286 }
+    .group:nth-child(5) { --accent:#49673b }
+    .group:first-child { margin-top:25px }
+    .group-title { gap:10px; margin-bottom:13px }
+    .group-title::after { content:""; flex:1; height:1px; margin-left:6px; background:var(--line) }
+    .number { color:var(--accent); font:700 .85rem/1.3 ui-monospace,monospace; border-bottom:3px solid; letter-spacing:.04em; padding-bottom:2px }
+    h2 { font-size:1.24rem; letter-spacing:.02em }
+    .note { margin:-5px 0 14px; font-size:.92rem; color:var(--quiet) }
+    .grid { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; gap:18px }
     .card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
-      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+      min-width:0; display:flex; flex-direction:column; border:1px solid var(--line);
+      background:var(--white); border-radius:16px; padding:14px;
+      box-shadow:0 3px 8px #23324707,0 1px 2px #23324706;
     }
-    .card-main { display: block; width: 100%; padding: 0; border: 0; background: #efe9dd; cursor: zoom-in; }
-    .card-main img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top center; }
-    .thumbs { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 0; margin: 0; list-style: none; }
-    .thumbs li { flex: 1 1 0; min-width: 52px; max-width: 84px; }
-    .thumbs button {
-      padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer;
-      width: 100%; display: block;
+    .preview {
+      order:-1; overflow:hidden; position:relative; width:100%; aspect-ratio:2.05; cursor:zoom-in;
+      background:#efeee9; border-radius:10px; isolation:isolate;
     }
-    .thumbs button[aria-current="true"] { border-color: var(--accent); }
-    .thumbs img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top center; border-radius: 6px; }
-    .card-body { padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card h3 { margin: 2px 0 0; font-size: 19px; line-height: 1.35; }
-    .card .desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .tags li { font-size: 12px; font-weight: 700; color: var(--accent-dark); background: var(--accent-pale); border-radius: 999px; padding: 3px 10px; }
-    .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
-    .btn-flex { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 13.5px; white-space: nowrap; }
-    .btn-open, .btn-gh {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
-      padding: 8px 18px; border-radius: 10px; font-weight: 750; text-decoration: none; font-size: 14px;
+    .preview img { position:absolute; width:var(--size); top:50%; left:50%; transform:translate(var(--x),var(--y)); min-height:100%; object-fit:cover }
+    .preview::after { content:""; position:absolute; inset:0; border-radius:inherit; border:1px solid #223a5314 }
+    .info { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:14px 3px 17px; flex:1; min-width:0; overflow-wrap:anywhere }
+    h3 { font-size:1.2rem; line-height:1.4; letter-spacing:.01em }
+    .summary { font-size:.96rem; color:var(--quiet); line-height:1.65; text-wrap:pretty }
+    .badge { display:inline-block; margin-left:6px; vertical-align:middle; line-height:1.6; font-size:.72rem; font-weight:650; padding:1px 6px; color:#82441f; background:#faeada; border-radius:5px }
+    .actions,.tools { gap:8px; flex-wrap:wrap }
+    .btn { min-height:44px; padding:7px 10px; justify-content:center; gap:6px; text-decoration:none; font-size:.91rem; font-weight:650; border:1px solid #cbd3df; border-radius:9px; color:var(--navy); background:var(--white); text-align:center }
+    .actions .btn { flex:1 1 0; min-width:0 }
+    .primary { background:var(--navy); color:white; border-color:var(--navy) }
+    .external { flex:none; width:14px; height:14px }
+    .tools { padding-top:6px; justify-content:center; gap:4px 20px }
+    .tools a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; font-weight:600 }
+    .footer { flex-wrap:wrap; border-top:1px solid var(--line); color:var(--quiet); margin-top:36px; padding-top:14px; font-size:.88rem }
+    .footer a { display:inline-flex; align-items:center; min-height:44px }
+    @media (hover:hover) {
+      .btn:hover,.filters button[aria-pressed=false]:hover { background:#eef3f9; border-color:#91a6c0 }
+      .primary:hover { background:#305896; border-color:#305896 }
+      .preview:hover::after { border:2px solid #386296 }
     }
-    .btn-open { background: var(--accent-dark); color: #fff; }
-    .btn-open:hover { background: var(--accent); }
-    .btn-gh { border: 1px solid #d8d2c0; color: #3a4656; background: #fff; }
-    .btn-gh:hover { border-color: var(--accent); }
-    :focus-visible { outline: 3px solid #e6a83d; outline-offset: 3px; }
-    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; }
-    footer a { color: var(--accent-dark); }
-    dialog#lightbox { border: 0; border-radius: 14px; padding: 14px; max-width: min(1060px, 94vw); background: #fff; }
-    dialog#lightbox::backdrop { background: rgb(18 24 36 / 72%); }
-    dialog#lightbox img { display: block; width: 100%; height: auto; border-radius: 8px; }
-    .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-    .lb-title { font-weight: 750; font-size: 14px; }
-    .lb-nav { display: flex; gap: 8px; }
-    .lb-nav button {
-      min-width: 44px; min-height: 40px; padding: 6px 14px; border: 1px solid #d8d2c0; border-radius: 9px;
-      background: #fff; font-weight: 700; cursor: pointer;
+    body:has(dialog[open]) { overflow:hidden }
+    dialog { width:min(810px,100% - 28px); max-width:none; max-height:92vh; max-height:92dvh; overscroll-behavior:contain; padding:0 22px 20px; border:0; border-radius:18px; color:var(--ink); background:var(--white); box-shadow:0 20px 70px #11234442 }
+    dialog::backdrop { background:#0d1c38ab }
+    .modal-head { position:sticky; top:0; padding:14px 0; z-index:1; background:var(--white) }
+    .modal-head h2 { min-width:0; overflow-wrap:anywhere }
+    .modal-head .btn { flex:none }
+    .gallery { display:block; background:#f1f2f3; border-radius:10px }
+    .gallery img { width:100%; height:min(48vh,455px); height:min(48dvh,455px); object-fit:contain }
+    .paging { margin:10px 0 6px }
+    .paging span { color:var(--quiet); font-size:.92rem; font-variant-numeric:tabular-nums }
+    figcaption { text-align:center; color:var(--quiet); font-size:.91rem; margin:0 0 12px }
+    .details { line-height:1.8; margin:0 0 18px; font-size:.98rem; overflow-wrap:anywhere }
+    .dialog-open { width:min(100%,320px); margin:auto }
+    @media (min-width:1100px) {
+      .compact .grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .compact .card { display:grid; grid-template-columns:39% minmax(0,1fr); gap:10px 18px; align-content:start }
+      .compact .preview { grid-row:1 / 3; width:100%; height:100%; min-height:148px; aspect-ratio:auto }
+      .compact .preview img { --y:-50%; width:max(125%,var(--size)) }
+      .compact .info { padding:2px 0 0 }
+      .compact .actions { align-self:end; grid-column:2 }
+      .compact .tools { grid-column:2; padding-top:0 }
+      #pdfcrop .preview img { --y:-54% }
+      #pdfboard .preview img { --y:-50% }
+    }
+    @media (max-width:1099px) {
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+      .wrap { width:calc(100% - 40px) }
+      .identity { gap:12px }
+      .wordmark { font-size:1.85rem }
+      h1 { font-size:1rem }
+      .search { width:38% }
+      .filters { gap:6px }
+      .filters button { font-size:.86rem; gap:4px }
+
+    }
+    @media (max-width:799px) {
+      .filters { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:15px }
+      .filters button { min-height:44px }
+      .search input::placeholder { font-size:.86rem }
+    }
+    @media (max-width:699px) {
+      .wrap { width:min(550px,100% - 28px); padding:19px 0 32px }
+      .masthead { flex-direction:column; align-items:stretch; gap:15px }
+      .identity { gap:7px 12px; flex-wrap:wrap }
+      .wordmark { font-size:1.6rem; gap:5px }
+      h1 { font-size:.9rem; letter-spacing:0 }
+      .search { width:100% }
+      .search input { min-height:44px }
+      .filters { margin-top:10px }
+      .filters button { padding:4px 1px; font-size:.86rem; gap:4px; flex-wrap:wrap }
+      .count { font-size:.74rem; padding:0 5px }
+      .group,.group:first-child { margin-top:23px }
+      .group-title { margin-bottom:10px; gap:8px }
+      h2 { font-size:1.08rem }
+      .grid { grid-template-columns:minmax(0,1fr); gap:12px }
+      .card { display:grid; grid-template-columns:31% minmax(0,1fr); align-items:center; padding:12px; gap:12px; border-radius:14px }
+      .preview { aspect-ratio:1.13; width:100%; max-height:118px; align-self:start }
+      #stereo .preview { --mobile-size:193%; --mobile-x:-29% }
+      #genkai .preview { --mobile-size:148%; --mobile-x:-37% }
+      #genkai .preview img { min-height:105% }
+      #pdfcrop .preview { --mobile-size:162%; --mobile-y:-55% }
+      #pdfboard .preview { --mobile-size:175%; --mobile-x:-30%; --mobile-y:-50% }
+      #ionic .preview { --mobile-y:-50% }
+      #copype .preview { --mobile-size:170%; --mobile-x:-60%; --mobile-y:-50% }
+      .preview img { width:var(--mobile-size,var(--size)); transform:translate(var(--mobile-x,var(--x)),var(--mobile-y,var(--y))) }
+      .info { padding:0; gap:4px; align-self:start }
+      h3 { font-size:1.02rem }
+      .summary { font-size:.9rem; line-height:1.55 }
+      .actions,.tools { grid-column:1/-1 }
+      .actions .btn { font-size:.88rem; padding:6px 4px }
+      .tools { padding-top:0 }
+      dialog { padding:0 14px 16px; width:calc(100% - 20px) }
+      .modal-head { padding:10px 0 }
+      .gallery img { max-height:44dvh; height:auto; min-height:0 }
+      .paging { gap:6px }
+      .details { font-size:.91rem }
+      .footer { gap:6px }
+    }
+    @media (max-width:359px) {
+      .wrap { width:calc(100% - 20px) }
+      .wordmark { font-size:1.4rem }
+      h1 { font-size:.8rem }
+      .filters button { font-size:.79rem; gap:3px }
+      .card { padding:10px; gap:10px }
+      .btn { font-size:.84rem; padding:6px }
+      .actions .btn { font-size:.82rem }
     }
   </style>
 </head>
-<body>
-  <div class="page">
-    <header>
-      <h1 class="masthead">KoiChem Web Apps</h1>
-    </header>
-
-    <main id="app-list"></main>
-
-  </div>
-
-  <dialog id="lightbox" aria-labelledby="lb-title">
-    <img id="lb-img" alt="">
-    <div class="lb-bar">
-      <span class="lb-title" id="lb-title"></span>
-      <div class="lb-nav">
-        <button type="button" id="lb-prev">← 前へ</button>
-        <button type="button" id="lb-next">次へ →</button>
-        <button type="button" id="lb-close">閉じる</button>
+<body id="top">
+  <div class="wrap">
+    <header class="masthead">
+      <div class="identity">
+        <div class="wordmark">
+          <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M5 13 19 5l14 8v16l-14 8-14-8Zm5 3v10m10 5 8-5M19 11l9 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="33" cy="13" r="6" fill="#16867d" stroke="#edf2f5" stroke-width="2"/>
+          </svg>KoiChem
+        </div>
+        <h1>高校化学のアプリ図鑑</h1>
       </div>
+      <label class="search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" placeholder="単元・名前で検索（例：有機）" aria-label="単元・アプリ名で検索" autocomplete="off">
+      </label>
+    </header>
+    <nav class="filters" aria-label="目的で絞り込む" hidden></nav>
+    <div class="results">
+      <span role="status" aria-atomic="true" id="result"></span>
+      <button class="clear" hidden>条件をクリア</button>
     </div>
+    <div class="empty" hidden>
+      <strong>該当するアプリがありません</strong>
+      別の言葉で検索するか、目的を「すべて」に変えてみてください。
+    </div>
+    <main id="app-list"></main>
+    <noscript>
+      <h2>ひとりで練習</h2>
+      <ul>
+        <li><a href="https://koichem.github.io/IonicFormula/">IonicFormula</a></li>
+        <li><a href="https://koichem.github.io/AlkanePuzzle/">アルカンパズル</a></li>
+        <li><a href="https://koichem.github.io/OrgoRush/">オルゴラッシュ</a></li>
+      </ul>
+      <h2>模型・図で見る</h2>
+      <ul>
+        <li><a href="https://koichem.github.io/StereoMolecule/">ステレオ分子くん</a></li>
+        <li><a href="https://koichem.github.io/GenkaiHankeiHi/">限界半径比いじくるくん</a></li>
+        <li><a href="https://koichem.github.io/resonance_kun/">ベンゼン共鳴構造くん</a></li>
+      </ul>
+      <h2>みんなで対戦</h2>
+      <ul>
+        <li><a href="https://ionicformulacompetition-lite.koichem.workers.dev/">イオンコンペ</a></li>
+        <li><a href="https://alkanecompetition.koichem.workers.dev/">アルカンコンペ</a></li>
+        <li><a href="https://orgocompetition.koichem.workers.dev/">オルゴコンペ</a></li>
+      </ul>
+      <h2>ビンゴで復習</h2>
+      <ul>
+        <li><a href="https://koichem.github.io/bingo_kun/">元素記号ビンゴ</a></li>
+        <li><a href="https://koichem.github.io/OrgoBingo/">オルゴビンゴ</a></li>
+      </ul>
+      <h2>教材・座席を作る</h2>
+      <ul>
+        <li><a href="https://koichem.github.io/copype_kun/">化学式コピペくん</a></li>
+        <li><a href="https://koichem.github.io/PdfCrop/">PDF Crop &amp; Export</a></li>
+        <li><a href="https://koichem.github.io/PDFBoard/">PDFBoard</a></li>
+        <li><a href="https://koichem.github.io/SekiGae/">SekiGae（席替え）</a>（<a href="https://koichem.github.io/SekiGae/sample.html">サンプル版</a>・<a href="https://koichem.github.io/SekiGae/guide.html">使い方ガイド</a>）</li>
+      </ul>
+    </noscript>
+    <footer class="footer"><span>アプリは新しいタブで開きます。</span><a href="#top">上に戻る ↑</a></footer>
+  </div>
+  <dialog aria-labelledby="title">
+    <div class="modal-head">
+      <h2 id="title"></h2>
+      <button class="btn" id="close" autofocus>閉じる</button>
+    </div>
+    <figure>
+      <a class="gallery" target="_blank" rel="noopener" aria-label="画像を原寸で開く（新しいタブ）"><img alt=""></a>
+      <div class="paging">
+        <button class="btn" id="prev" aria-label="前の画面">← 前へ</button>
+        <span id="progress"></span>
+        <button class="btn" id="next" aria-label="次の画面">次へ →</button>
+      </div>
+      <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+    </figure>
+    <p class="details"></p>
+    <a class="btn primary dialog-open" target="_blank" rel="noopener">アプリを開く ↗</a>
   </dialog>
-
   <script>
     const GROUPS = [
-      { title: '化学を学ぶ', apps: ['alkane', 'ionic', 'genkai', 'stereo', 'resonance', 'orgobingo', 'orgorush', 'elementbingo', 'comps'] },
-      { title: '授業を支える', apps: ['sekigae'] },
-      { title: '化学・教材ツール', apps: ['copype', 'pdfcrop', 'pdfboard'] },
+      {"key":"learn","label":"練習","title":"ひとりで練習","apps":["ionic","alkane","orgorush"]},
+      {"key":"model","label":"模型・図","title":"模型・図で見る","apps":["stereo","genkai","resonance"]},
+      {"key":"compete","label":"対戦","title":"みんなで対戦","note":"クラスは最大50人、友達同士なら2〜4人。コードやQRで参加できます。","apps":["ioniccomp","alkanecomp","orgocomp"]},
+      {"key":"bingo","label":"ビンゴ","title":"ビンゴで復習","apps":["elementbingo","orgobingo"]},
+      {"key":"tools","label":"教材・座席","title":"教材・座席を作る","apps":["copype","pdfcrop","pdfboard","sekigae"]},
     ];
 
+    // cover: [画像名, カード内での横幅(%), 見せたい中心のx(%), y(%)]。詳細は全体を表示。
     const APPS = {
-      alkane: {
-        name: 'アルカンパズル',
-        desc: '「並べる」と「名付ける」で、アルカン・シクロアルカン・アルコールの構造と命名を学習するパズル。原子のパーツをタップやスワイプで組み立てます。チュートリアル付き。',
-        tags: ['有機化学', '命名法', 'パズル'],
-        app: 'https://koichem.github.io/AlkanePuzzle/',
-        shots: [
-          ['assets/alkane-1.jpg', 'アルカンパズル「並べる」モードの画面'],
-          ['assets/alkane-2.jpg', 'アルカンパズル「名付ける」モードの画面'],
-          ['assets/alkane-3.jpg', 'アルカンパズルのチュートリアル画面'],
-          ['assets/alkane-4.jpg', 'アルカンパズルの命名ルール説明'],
-          ['assets/alkane-5.jpg', 'アルカンパズル「名付ける」の難しめの問題'],
-          ['assets/alkane-6.jpg', 'アルカンパズル「並べる」練習モードのお題'],
-        ],
-      },
       ionic: {
-        name: 'IonicFormula',
-        desc: 'イオン式・イオン名と、イオン結合性化合物の組成式・名称を練習するアプリ。イオンモード／化合物モード、難易度（やさしめ・ややむず・錯のみ）と10問／エンドレス／苦手復習が選べます。錯イオンは初期状態ではOFFです。',
-        tags: ['化学基礎', 'イオン', '組成式', 'ドリル'],
-        app: 'https://koichem.github.io/IonicFormula/',
+        name: "IonicFormula",
+        summary: "イオン名から式を入力し、苦手な問題を復習する。",
+        desc: "イオンと化合物の名前や式を、10問ずつ、または好きなだけ練習できます。難易度を選び、錯イオンだけに絞ったり、苦手な問題に再挑戦したりできます。",
+        words: "いおんしき イオン式 化学基礎 錯イオン 組成式",
+        app: "https://koichem.github.io/IonicFormula/",
+        cover: ["ionic-question",100,50,40],
         shots: [
-          ['assets/ionic-1.jpg', 'IonicFormulaの出題設定画面'],
-          ['assets/ionic-2.jpg', 'IonicFormulaの問題画面'],
-          ['assets/ionic-3.jpg', 'IonicFormulaの化合物モード設定画面'],
-          ['assets/ionic-4.jpg', 'IonicFormulaのイオン名から式を答える問題'],
-          ['assets/ionic-5.jpg', 'IonicFormulaの入力チェック表示'],
-          ['assets/ionic-6.jpg', 'IonicFormulaの錯イオンのみ・エンドレス設定'],
+          ["assets/ionic-question.jpg","鉄(III)イオンの式を専用キーボードで答える問題"],
+          ["assets/ionic-1.jpg","IonicFormulaの出題設定画面"],
+          ["assets/ionic-2.jpg","IonicFormulaの問題画面"],
+          ["assets/ionic-3.jpg","IonicFormulaの化合物モード設定画面"],
+          ["assets/ionic-4.jpg","IonicFormulaのイオン名から式を答える問題"],
+          ["assets/ionic-5.jpg","IonicFormulaの入力チェック表示"],
+          ["assets/ionic-6.jpg","IonicFormulaの錯イオンのみ・エンドレス設定"],
         ],
       },
-      genkai: {
-        name: '限界半径比いじくるくん',
-        desc: 'イオン結晶の限界半径比を3Dで確かめるシミュレータ。NaCl型・CsCl型・ZnS型の結晶格子を切り替え、半径比（陽イオン／陰イオン）のスライダーを動かすと、構造の安定・不安定がその場で表示されます。対角断面、イオンの不透明度調整、格子の切り出しにも対応。面心立方格子（FCC）モードでは、原子と間隙の表示切替や、頂点・面心／ABC層での色分けができます。立体視や背景色の変更も可能です。',
-        tags: ['結晶格子', '半径比', '3D'],
-        app: 'https://koichem.github.io/GenkaiHankeiHi/',
+      alkane: {
+        name: "アルカンパズル",
+        summary: "原子を並べて構造を作る。構造式から名前も考える。",
+        desc: "「並べる」では、名前を手がかりにパーツを組み立てます。「名付ける」では、構造を見て名前を作ります。アルカン・シクロアルカン・アルコールに対応。チュートリアルから始められます。",
+        words: "有機化学 構造式 命名法 炭化水素 異性体 パズル",
+        app: "https://koichem.github.io/AlkanePuzzle/",
+        cover: ["alkane-5",190,50,40],
         shots: [
-          ['assets/genkai-1.jpg', '限界半径比いじくるくんのNaCl型表示と設定パネル'],
-          ['assets/genkai-2.jpg', '限界半径比いじくるくんのCsCl型表示'],
-          ['assets/genkai-3.jpg', 'ZnS型の結晶格子'],
-          ['assets/genkai-4.jpg', '面心立方格子（FCC）モードの表示'],
-          ['assets/genkai-5.jpg', 'FCCモードでABC層ごとに色分けした表示'],
-          ['assets/genkai-6.jpg', 'CsCl型の対角断面を正面から見た表示（対角線つき）'],
-        ],
-      },
-      stereo: {
-        name: 'ステレオ分子くん（Molecule 3D Viewer）',
-        desc: '分子の名前を検索して3Dモデルを表示するビューア。教科書の中の分子が、指先で回せる「立体」になります。裸眼立体視（ステレオ表示）で立体構造を見ることができ、表示スタイルも球棒モデル／空間充填モデルなどに切り替えられます。構造データはPubChemから取得します。',
-        tags: ['分子模型', '3D', '立体視'],
-        app: 'https://koichem.github.io/StereoMolecule/',
-        shots: [
-          ['assets/stereo-1.jpg', 'ステレオ分子くんの立体視表示（L-システイン、球棒モデル）'],
-          ['assets/stereo-2.jpg', 'ステレオ分子くんの使い方ガイド'],
-          ['assets/stereo-3.jpg', 'ステレオ分子くんの空間充填モデル表示'],
-          ['assets/stereo-4.jpg', 'ハイブリッド表示の分子モデル'],
-          ['assets/stereo-5.jpg', '背景を変えた表示'],
-          ['assets/stereo-6.jpg', '使い方ガイドの続き'],
-        ],
-      },
-      resonance: {
-        name: 'ベンゼン共鳴構造くん',
-        desc: 'ベンゼンの2つのケクレ構造が交互に切り替わる様子をアニメーションで表示。切り替えの速さ（Hz）を変えたり、二重結合を円で表す表記に切り替えたりして、共鳴のイメージをつかみます。',
-        tags: ['有機化学', 'ベンゼン', '共鳴'],
-        app: 'https://koichem.github.io/resonance_kun/',
-        shots: [
-          ['assets/resonance-1.jpg', 'ベンゼン共鳴構造くんのケクレ構造表示'],
-          ['assets/resonance-2.jpg', 'ベンゼン共鳴構造くんの破線の円表記表示'],
-          ['assets/resonance-3.jpg', 'もう一方のケクレ構造'],
-          ['assets/resonance-4.jpg', '切替を速くした表示（40Hz）'],
-          ['assets/resonance-5.jpg', '円表記で速く切り替える表示'],
-          ['assets/resonance-6.jpg', 'もう一方のケクレ構造（40Hz）'],
-        ],
-      },
-      orgobingo: {
-        name: 'オルゴビンゴ',
-        desc: '高校化学の有機化合物を使ったビンゴ。表示は化合物名・構造式・性質・特徴から選べ、授業でそのまま読み上げ抽選に使えます。ビンゴセットの選択にも対応。現在開発中のため、機能や内容は今後変わることがあります。',
-        tags: ['有機化学', 'ビンゴ', '授業'],
-        app: 'https://koichem.github.io/OrgoBingo/',
-        shots: [
-          ['assets/orgobingo-1.jpg', '有機化合物ビンゴのスタート画面'],
-          ['assets/orgobingo-2.jpg', '有機化合物ビンゴの抽選画面（化合物名）'],
-          ['assets/orgobingo-3.jpg', '有機化合物ビンゴの抽選画面（構造式）'],
-          ['assets/orgobingo-4.jpg', 'オルゴビンゴの設定（化合物リストの編集）'],
-          ['assets/orgobingo-5.jpg', 'ビンゴセットの選択'],
-          ['assets/orgobingo-6.jpg', 'ピクリン酸の構造式を表示したところ'],
+          ["assets/alkane-1.jpg","アルカンパズル「並べる」モードの画面"],
+          ["assets/alkane-2.jpg","アルカンパズル「名付ける」モードの画面"],
+          ["assets/alkane-3.jpg","アルカンパズルのチュートリアル画面"],
+          ["assets/alkane-4.jpg","アルカンパズルの命名ルール説明"],
+          ["assets/alkane-5.jpg","アルカンパズル「名付ける」の難しめの問題"],
+          ["assets/alkane-6.jpg","アルカンパズル「並べる」練習モードのお題"],
         ],
       },
       orgorush: {
-        name: 'オルゴラッシュ',
-        desc: '構造式を見分ける有機化学クイズ。122化合物を対象に、四択・見比べ・ペアリング（構造式と名前の正しいペア探し）で遊べます。正解すると発展ポイント「CHEM BOOST!」や、化合物の読み物「CHEM STORY」が図鑑で開きます。学習記録はブラウザに保存されます。',
-        tags: ['有機化学', '構造式', 'クイズ'],
-        app: 'https://koichem.github.io/OrgoRush/',
+        name: "オルゴラッシュ",
+        summary: "構造式から名前を当てたり、正しいペアを探したりする。",
+        desc: "有機化合物の名前・構造式・性質を、四択や見比べ、ペア探しで復習します。図鑑には、学習を進めると読める「CHEM BOOST!」や「CHEM STORY」も。記録はブラウザに保存されます。",
+        words: "有機化学 クイズ ペアリング 図鑑",
+        app: "https://koichem.github.io/OrgoRush/",
+        cover: ["orgorush-2",100,50,24],
         shots: [
-          ['assets/orgorush-1.jpg', 'オルゴラッシュのホーム画面'],
-          ['assets/orgorush-2.jpg', '四択ラッシュの問題（構造式から名前を当てる）'],
-          ['assets/orgorush-3.jpg', '正解時のCHEM BOOST!表示'],
-          ['assets/orgorush-4.jpg', 'ツーペアラッシュのボード'],
-          ['assets/orgorush-5.jpg', 'ツーペアラッシュ成功時の表示'],
-          ['assets/orgorush-6.jpg', '図鑑のCHEM STORY（エタノール）'],
+          ["assets/orgorush-1.jpg","オルゴラッシュのホーム画面"],
+          ["assets/orgorush-2.jpg","四択ラッシュの問題（構造式から名前を当てる）"],
+          ["assets/orgorush-3.jpg","正解時のCHEM BOOST!表示"],
+          ["assets/orgorush-4.jpg","ツーペアラッシュのボード"],
+          ["assets/orgorush-5.jpg","ツーペアラッシュ成功時の表示"],
+          ["assets/orgorush-6.jpg","図鑑のCHEM STORY（エタノール）"],
+        ],
+      },
+      stereo: {
+        name: "ステレオ分子くん",
+        summary: "分子名で検索し、立体模型を指で回して観察する。",
+        desc: "分子の名前からPubChemの構造データを読み込みます。球棒モデルと空間充填モデルを切り替えたり、左右に並べた分子を裸眼で立体視したりできます。",
+        words: "Molecule 3D Viewer 立体視 分子模型 PubChem",
+        app: "https://koichem.github.io/StereoMolecule/",
+        cover: ["stereo-3",100,50,50],
+        shots: [
+          ["assets/stereo-1.jpg","ステレオ分子くんの立体視表示（L-システイン、球棒モデル）"],
+          ["assets/stereo-2.jpg","ステレオ分子くんの使い方ガイド"],
+          ["assets/stereo-3.jpg","ステレオ分子くんの空間充填モデル表示"],
+          ["assets/stereo-4.jpg","ハイブリッド表示の分子モデル"],
+          ["assets/stereo-5.jpg","背景を変えた表示"],
+          ["assets/stereo-6.jpg","使い方ガイドの続き"],
+        ],
+      },
+      genkai: {
+        name: "限界半径比いじくるくん",
+        summary: "イオンの大きさを変え、結晶の中での接し方を確かめる。",
+        desc: "NaCl型・CsCl型・ZnS型を選び、陽イオンと陰イオンの半径比を変えて構造の変化を観察します。対角断面の表示や、面心立方格子（FCC）で原子と間隙を見比べることもできます。",
+        words: "結晶格子 3D 限界半径比 FCC 配位数",
+        app: "https://koichem.github.io/GenkaiHankeiHi/",
+        cover: ["genkai-1",110,50,50],
+        shots: [
+          ["assets/genkai-1.jpg","限界半径比いじくるくんのNaCl型表示と設定パネル"],
+          ["assets/genkai-2.jpg","限界半径比いじくるくんのCsCl型表示"],
+          ["assets/genkai-3.jpg","ZnS型の結晶格子"],
+          ["assets/genkai-4.jpg","面心立方格子（FCC）モードの表示"],
+          ["assets/genkai-5.jpg","FCCモードでABC層ごとに色分けした表示"],
+          ["assets/genkai-6.jpg","CsCl型の対角断面を正面から見た表示（対角線つき）"],
+        ],
+      },
+      resonance: {
+        name: "ベンゼン共鳴構造くん",
+        summary: "ベンゼンの2通りのケクレ構造と、円を使った表し方を見比べる。",
+        desc: "表示の切り替え速度や描き方を変えて、ベンゼン環の表現を比較します。切り替わるのは図で、実際の分子が2つの構造を行き来するわけではありません。",
+        words: "有機化学 芳香族 共鳴 ベンゼン環",
+        app: "https://koichem.github.io/resonance_kun/",
+        cover: ["resonance-1",100,50,46],
+        shots: [
+          ["assets/resonance-1.jpg","ベンゼン共鳴構造くんのケクレ構造表示"],
+          ["assets/resonance-2.jpg","ベンゼン共鳴構造くんの破線の円表記表示"],
+          ["assets/resonance-3.jpg","もう一方のケクレ構造"],
+          ["assets/resonance-4.jpg","切替を速くした表示（40Hz）"],
+          ["assets/resonance-5.jpg","円表記で速く切り替える表示"],
+          ["assets/resonance-6.jpg","もう一方のケクレ構造（40Hz）"],
+        ],
+      },
+      ioniccomp: {
+        name: "イオンコンペ",
+        summary: "イオン式を入力して、友達と正確さを競う。",
+        desc: "イオンの名前から式を考え、専用のキーボードで入力します。クラスコンペは最大50人、メイトマッチは2〜4人。参加コードかQRコードで参加できます。出題数や制限時間を設定し、終了後は順位と問題ごとの正解を確認できます。",
+        words: "イオン式 組成式 化学基礎 いおんしき",
+        app: "https://ionicformulacompetition-lite.koichem.workers.dev/",
+        cover: ["ioniccomp-4",100,50,23],
+        shots: [
+          ["assets/ioniccomp-1.jpg","参加・開催を選ぶトップ画面"],
+          ["assets/ioniccomp-2.jpg","出題範囲とルールの設定"],
+          ["assets/ioniccomp-4.jpg","専用キーボードでイオン式を入力"],
+          ["assets/ioniccomp-5.jpg","最終結果とランキング"],
+          ["assets/ioniccomp-6.jpg","問題ごとの正解と自分の解答"],
+        ],
+      },
+      alkanecomp: {
+        name: "アルカンコンペ",
+        summary: "構造式からアルカンの名前を組み立てて競う。",
+        desc: "構造を読み、名前のパーツを組み合わせて解答します。クラスコンペは最大50人、メイトマッチは2〜4人。参加コードかQRコードで参加できます。出題数や制限時間を設定し、終了後は順位と問題ごとの正解を確認できます。",
+        words: "有機化学 命名法 構造式",
+        app: "https://alkanecompetition.koichem.workers.dev/",
+        cover: ["alkanecomp-4",100,50,20],
+        shots: [
+          ["assets/alkanecomp-1.jpg","参加・開催を選ぶトップ画面"],
+          ["assets/alkanecomp-2.jpg","出題範囲とルールの設定"],
+          ["assets/alkanecomp-4.jpg","構造式を見て名前を組み立てる"],
+          ["assets/alkanecomp-5.jpg","最終結果とランキング"],
+          ["assets/alkanecomp-6.jpg","各問題の構造と解答を確認"],
+        ],
+      },
+      orgocomp: {
+        name: "オルゴコンペ",
+        summary: "有機化合物の名前・構造式・性質でクイズ対戦。",
+        desc: "四択やペア探しで、有機化合物の名前・構造式・性質を結び付けます。クラスコンペは最大50人、メイトマッチは2〜4人。参加コードかQRコードで参加できます。出題数や制限時間を設定し、終了後は順位と問題ごとの正解を確認できます。",
+        words: "有機化学 四択 ペアリング",
+        app: "https://orgocompetition.koichem.workers.dev/",
+        cover: ["orgocomp-4",100,50,24],
+        shots: [
+          ["assets/orgocomp-1.jpg","参加・開催を選ぶトップ画面"],
+          ["assets/orgocomp-2.jpg","出題範囲とルールの設定"],
+          ["assets/orgocomp-4.jpg","構造式から名前を選ぶ四択問題"],
+          ["assets/orgocomp-5.jpg","構造式を選ぶ問題"],
+          ["assets/orgocomp-6.jpg","最終結果と問題ごとの復習"],
         ],
       },
       elementbingo: {
-        name: '元素記号ビンゴ',
-        desc: '元素記号で遊ぶビンゴ。スタートすると元素が1つずつ大きく抽選表示され、履歴も残ります。表示は記号・番号付・元素名・英語名・番号に切り替え可能。ビンゴのデータセットは自分で追加でき、Excelなどからコピペでインポートもできます。元素記号を覚える導入や復習に。',
-        tags: ['元素記号', 'ビンゴ', '授業'],
-        app: 'https://koichem.github.io/bingo_kun/',
+        name: "元素記号ビンゴ",
+        summary: "元素を抽選し、記号や名前を教室に大きく映す。",
+        desc: "元素記号、元素名、英語名、原子番号などに表示を切り替えられます。抽選履歴の確認や、表計算ソフトからの出題リストの貼り付けにも対応します。",
+        words: "元素記号 原子番号 周期表 授業",
+        app: "https://koichem.github.io/bingo_kun/",
+        cover: ["elementbingo-2",100,50,39],
         shots: [
-          ['assets/elementbingo-1.jpg', '元素記号ビンゴのスタート画面'],
-          ['assets/elementbingo-2.jpg', '元素記号ビンゴの抽選画面'],
-          ['assets/elementbingo-3.jpg', '元素記号ビンゴの抽選が進んだ画面'],
-          ['assets/elementbingo-4.jpg', '元素名モードの表示'],
-          ['assets/elementbingo-5.jpg', '番号付きモードの表示'],
-          ['assets/elementbingo-6.jpg', 'デッキ（出題データ）の設定'],
+          ["assets/elementbingo-1.jpg","元素記号ビンゴのスタート画面"],
+          ["assets/elementbingo-2.jpg","元素記号ビンゴの抽選画面"],
+          ["assets/elementbingo-3.jpg","元素記号ビンゴの抽選が進んだ画面"],
+          ["assets/elementbingo-4.jpg","元素名モードの表示"],
+          ["assets/elementbingo-5.jpg","番号付きモードの表示"],
+          ["assets/elementbingo-6.jpg","デッキ（出題データ）の設定"],
         ],
       },
-      comps: {
-        name: 'コンペアプリ（対戦）',
-        desc: 'イオン式、アルカンの命名、有機化合物の名前・構造・性質を、対戦形式で練習するアプリ3種。クラスコンペは最大50人、メイトマッチは2〜4人で、参加コードやQRコードで参加できます。問題数・制限時間・判定方式などを設定でき、結果画面ではランキングと問題ごとの正解で復習できます。',
-        tags: ['対戦', 'イオン', '有機化学'],
-        links: [
-          { label: 'イオンコンペ', url: 'https://ionicformulacompetition-lite.koichem.workers.dev/' },
-          { label: 'アルカンコンペ', url: 'https://alkanecompetition.koichem.workers.dev/' },
-          { label: 'オルゴコンペ', url: 'https://orgocompetition.koichem.workers.dev/' },
-        ],
+      orgobingo: {
+        name: "オルゴビンゴ",
+        badge: "開発中",
+        summary: "有機化合物を抽選し、構造式や性質をヒントにする。",
+        desc: "出題セットを選んで抽選し、名前・構造式・性質や特徴を教室で見せられます。開発中のため、機能や内容は変わることがあります。",
+        words: "有機化学 有機化合物 ビンゴ 授業",
+        app: "https://koichem.github.io/OrgoBingo/",
+        cover: ["orgobingo-3",102,50,39],
         shots: [
-          ['assets/ioniccomp-1.jpg', 'イオンコンペのトップ画面'],
-          ['assets/ioniccomp-4.jpg', 'イオンコンペ：イオン式を専用キーボードで入力する問題'],
-          ['assets/alkanecomp-4.jpg', 'アルカンコンペ：「名付ける」の問題（構造を見て名前を組み立てる）'],
-          ['assets/alkanecomp-5.jpg', 'アルカンコンペ：最終結果とランキング'],
-          ['assets/orgocomp-4.jpg', 'オルゴコンペ：四択の問題（構造式から名前を当てる）'],
-          ['assets/orgocomp-6.jpg', 'オルゴコンペ：最終結果とランキング、問題別の復習'],
-        ],
-      },
-      sekigae: {
-        name: 'SekiGae（席替え）',
-        desc: '座席替えアプリ。名簿を登録して、市松・シャッフル・整列で座席を配置します。座席レイアウトは列数・行数を変更でき、最大80名まで対応。印刷プレビューでは席と席の間隔も調整できます。教員視点／生徒視点の切り替え、座席内の表示レイアウト設定にも対応。名簿データは使用しているパソコンのブラウザ内に保存され、外部へ送信されることはありません。',
-        tags: ['席替え', '学級経営', '印刷'],
-        app: 'https://koichem.github.io/SekiGae/',
-        sample: 'https://koichem.github.io/SekiGae/sample.html',
-        guide: 'https://koichem.github.io/SekiGae/guide.html',
-        shots: [
-          ['assets/sekigae-1.jpg', '市松で配置した座席表（8列×8行・60名のサンプル）'],
-          ['assets/sekigae-2.jpg', '座席数設定ダイアログ（横8列・縦10行で全80枠）'],
-          ['assets/sekigae-3.jpg', '最大80席（8列×10行）まで広げた座席表'],
-          ['assets/sekigae-4.jpg', '印刷プレビュー（席の間隔を調整しているところ）'],
-          ['assets/sekigae-5.jpg', '名簿管理画面（Excelからコピペで取り込み）'],
-          ['assets/sekigae-6.jpg', '生徒視点の座席表'],
+          ["assets/orgobingo-1.jpg","有機化合物ビンゴのスタート画面"],
+          ["assets/orgobingo-2.jpg","有機化合物ビンゴの抽選画面（化合物名）"],
+          ["assets/orgobingo-3.jpg","有機化合物ビンゴの抽選画面（構造式）"],
+          ["assets/orgobingo-4.jpg","オルゴビンゴの設定（化合物リストの編集）"],
+          ["assets/orgobingo-5.jpg","ビンゴセットの選択"],
+          ["assets/orgobingo-6.jpg","ピクリン酸の構造式を表示したところ"],
         ],
       },
       copype: {
-        name: '化学式コピペくん',
-        desc: '化学式・反応式をWordで使えるリッチテキストに変換するツール。左にプレーンテキストで入力すると、右に下付き・上付きや矢印を整えたプレビューがその場で表示され、「Word用にコピー」で貼り付けられます。よく使う反応式はストックに登録でき、配色テーマも切り替えられます。',
-        tags: ['化学式', 'Word', '教材作成'],
-        app: 'https://koichem.github.io/copype_kun/',
+        name: "化学式コピペくん",
+        summary: "Ca(OH)2 と入力し、Ca(OH)₂ の形でWordに貼り付ける。",
+        desc: "化学式や反応式を入力すると、上付き・下付きや矢印を整えた結果をその場で確認できます。「Word用にコピー」で教材に貼り付け、よく使う式は保存できます。",
+        words: "教材作成 反応式 ワード コピー 化学反応式",
+        app: "https://koichem.github.io/copype_kun/",
+        cover: ["copype-reaction",115,46,40],
         shots: [
-          ['assets/copype-1.jpg', '化学式コピペくんのメイン画面（入力例とプレビュー）'],
-          ['assets/copype-2.jpg', 'Ca(OH)2と入力してプレビューが整形された画面'],
-          ['assets/copype-3.jpg', 'テーマをmatchaに切り替えた画面'],
-          ['assets/copype-4.jpg', 'ストックから錯イオンの式を入力したところ'],
-          ['assets/copype-5.jpg', 'HTMLソースの表示'],
-          ['assets/copype-6.jpg', 'テーマを変えた表示（sakura）'],
+          ["assets/copype-reaction.jpg","入力した化学式・反応式とWord用のプレビュー"],
+          ["assets/copype-1.jpg","化学式コピペくんのメイン画面（入力例とプレビュー）"],
+          ["assets/copype-2.jpg","Ca(OH)2と入力してプレビューが整形された画面"],
+          ["assets/copype-3.jpg","テーマをmatchaに切り替えた画面"],
+          ["assets/copype-4.jpg","ストックから錯イオンの式を入力したところ"],
+          ["assets/copype-5.jpg","HTMLソースの表示"],
+          ["assets/copype-6.jpg","テーマを変えた表示（sakura）"],
         ],
       },
       pdfcrop: {
-        name: 'PDF Crop & Export',
-        desc: 'PDFを開いて、使いたい部分を枠で切り抜いて書き出すツール。テストやプリントの一部だけを切り取って、PDFやJPGで保存できます。全ページへの枠コピーや、タイル状レイアウトにも対応。',
-        tags: ['PDF', '切り抜き', '教材作成'],
-        app: 'https://koichem.github.io/PdfCrop/',
+        name: "PDF Crop & Export",
+        badge: "PC推奨",
+        summary: "プリントの一部分だけを囲み、PDFや画像で保存する。",
+        desc: "同じ位置をまとめて切り抜いたり、ページごとに枠を調整したりできます。A4用紙に複数の切り抜きを並べ、PDFやJPGで保存できます。",
+        words: "切り抜き 切り取り トリミング PDFCrop 画像 JPG タイル 教材作成",
+        app: "https://koichem.github.io/PdfCrop/",
+        cover: ["pdfcrop-range",155,38,63],
         shots: [
-          ['assets/pdfcrop-1.jpg', 'PDF Crop & Exportの初期画面'],
-          ['assets/pdfcrop-2.jpg', 'PDFを読み込んだ画面'],
-          ['assets/pdfcrop-3.jpg', '枠で切り抜く範囲を指定した画面'],
-          ['assets/pdfcrop-4.jpg', '出力プレビュー画面'],
-          ['assets/pdfcrop-5.jpg', '表示倍率を上げたところ'],
-          ['assets/pdfcrop-6.jpg', '出力プレビュー（A4タイル・縦）'],
+          ["assets/pdfcrop-range.jpg","水と二酸化炭素の問題を赤い枠で指定"],
+          ["assets/pdfcrop-result.jpg","指定した1問だけの出力確認"],
+          ["assets/pdfcrop-tile.jpg","2問ずつA4用紙に並べ、12枠を6ページに出力"],
+          ["assets/pdfcrop-many.jpg","12ページの切り抜きをまとめて確認"],
+          ["assets/pdfcrop-1.jpg","旧画面例：PDF Crop & Exportの初期画面"],
+          ["assets/pdfcrop-2.jpg","旧画面例：PDFを読み込んだ画面"],
+          ["assets/pdfcrop-3.jpg","旧画面例：枠で切り抜く範囲を指定した画面"],
+          ["assets/pdfcrop-4.jpg","旧画面例：出力プレビュー画面"],
+          ["assets/pdfcrop-5.jpg","旧画面例：表示倍率を上げたところ"],
+          ["assets/pdfcrop-6.jpg","旧画面例：出力プレビュー（A4タイル・縦）"],
         ],
       },
       pdfboard: {
-        name: 'PDFBoard',
-        desc: 'PDFのページをサムネイルで編集するアプリ。ドラッグ＆ドロップで並べ替え、回転・複製・削除、別のPDFの追加、空白ページの挿入ができます。ページの抽出や、CSVで範囲と名前を指定しての分割保存にも対応。PDFはブラウザの中だけで処理され、外部に送信されません。',
-        tags: ['PDF', 'ページ編集', '教材作成'],
-        app: 'https://koichem.github.io/PDFBoard/',
+        name: "PDFBoard",
+        summary: "PDFをページごとに並べ替え、必要なページを抜き出す。",
+        desc: "ページの縮小画像をドラッグして順序を変更できます。回転・複製・削除、別のPDFや空白ページの追加、CSVで範囲と名前を指定した分割保存にも対応。PDFはブラウザ内で処理します。",
+        words: "ページ編集 並べ替え 分割 結合 抽出 教材作成",
+        app: "https://koichem.github.io/PDFBoard/",
+        cover: ["pdfboard-final-order",120,42,51],
         shots: [
-          ['assets/pdfboard-1.jpg', 'PDFBoardのサムネイル一覧画面'],
-          ['assets/pdfboard-2.jpg', '右クリックメニュー（回転・複製・削除など）'],
-          ['assets/pdfboard-3.jpg', 'PDFBoardの初期画面'],
-          ['assets/pdfboard-4.jpg', 'CSV分割保存の確認ダイアログ'],
+          ["assets/pdfboard-final-order.jpg","「解答01」をドラッグして「問題01」の直後に移動"],
+          ["assets/pdfboard-final-select.jpg","問題02と03の2ページを選択"],
+          ["assets/pdfboard-final-context.jpg","選んだページを右クリックして回転・複製・抽出などを選ぶ"],
+          ["assets/pdfboard-1.jpg","旧画面例：PDFBoardのサムネイル一覧画面"],
+          ["assets/pdfboard-2.jpg","旧画面例：右クリックメニュー（回転・複製・削除など）"],
+          ["assets/pdfboard-3.jpg","旧画面例：PDFBoardの初期画面"],
+          ["assets/pdfboard-4.jpg","旧画面例：CSV分割保存の確認ダイアログ"],
+        ],
+      },
+      sekigae: {
+        name: "SekiGae（席替え）",
+        summary: "名簿から座席表を作り、先生側と生徒側の向きを切り替える。",
+        desc: "最大80人の座席を、市松・シャッフル・整列で配置。列数・行数や印刷時の席の間隔も調整できます。名簿はブラウザ内に保存され、外部に送信されません。",
+        words: "席がえ 席替え 座席替え 座席表 印刷 学級経営",
+        app: "https://koichem.github.io/SekiGae/",
+        guide: "https://koichem.github.io/SekiGae/guide.html",
+        sample: "https://koichem.github.io/SekiGae/sample.html",
+        cover: ["sekigae-1",102,50,50],
+        shots: [
+          ["assets/sekigae-1.jpg","市松で配置した座席表（8列×8行・60名のサンプル）"],
+          ["assets/sekigae-2.jpg","座席数設定ダイアログ（横8列・縦10行で全80枠）"],
+          ["assets/sekigae-3.jpg","最大80席（8列×10行）まで広げた座席表"],
+          ["assets/sekigae-4.jpg","印刷プレビュー（席の間隔を調整しているところ）"],
+          ["assets/sekigae-5.jpg","名簿管理画面（Excelからコピペで取り込み）"],
+          ["assets/sekigae-6.jpg","生徒視点の座席表"],
         ],
       },
     };
 
-    const main = document.getElementById('app-list');
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
-    const lbTitle = document.getElementById('lb-title');
-    let lbShots = [], lbIdx = 0, lbName = '';
+    const $ = selector => document.querySelector(selector);
+    const main = $('#app-list');
+    const filters = $('.filters');
+    const query = $('#query');
+    const dialog = $('dialog');
+    const clear = $('.clear');
+    const rows = [];
+    const external = '<svg class="external" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+    const normalize = s => s.normalize('NFKC').toLowerCase()
+      .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+    const params = history.state || {};
+    let category = GROUPS.some(g => g.key === params.category) ? params.category : 'all';
+    query.value = typeof params.query === 'string' ? params.query : '';
 
-    function showLb() {
-      lbImg.src = lbShots[lbIdx][0];
-      lbImg.alt = lbShots[lbIdx][1];
-      lbTitle.textContent = `${lbName}（${lbIdx + 1} / ${lbShots.length}）`;
+    function createFilter(key, label, count) {
+      const button = document.createElement('button');
+      button.dataset.key = key;
+      button.innerHTML = label + ' <span class="count">' + count + '</span>';
+      button.addEventListener('click', () => { category = key; filter(); });
+      filters.append(button);
     }
-    document.getElementById('lb-close').addEventListener('click', () => lb.close());
-    document.getElementById('lb-prev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbShots.length) % lbShots.length; showLb(); });
-    document.getElementById('lb-next').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbShots.length; showLb(); });
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
-    GROUPS.forEach((group, gi) => {
+    createFilter('all', 'すべて', Object.keys(APPS).length);
+    GROUPS.forEach((group, i) => {
+      createFilter(group.key, group.label, group.apps.length);
       const section = document.createElement('section');
-      section.className = 'group';
-      section.innerHTML = `<div class="group-heading"><span class="group-number">${String(gi + 1).padStart(2, '0')}</span><h2>${group.title}</h2></div>`;
-      const ul = document.createElement('ul');
-      ul.className = 'app-grid';
-
-      group.apps.forEach(key => {
+      section.className = ['bingo', 'tools'].includes(group.key) ? 'group compact' : 'group';
+      section.innerHTML = `
+        <div class="group-title"><span aria-hidden="true" class="number">${String(i + 1).padStart(2,'0')}</span><h2>${group.title}</h2></div>
+        ${group.note ? '<p class="note">' + group.note + '</p>' : ''}
+        <ul class="grid"></ul>`;
+      const list = section.querySelector('ul');
+      for (const key of group.apps) {
         const app = APPS[key];
-        const li = document.createElement('li');
-        li.className = 'card';
+        const [cover, size, x, y] = app.cover;
+        const src = 'assets/' + cover + '.jpg';
+        const index = app.shots.findIndex(shot => shot[0] === src);
+        const card = document.createElement('li');
+        card.className = 'card';
+        card.id = key;
+        card.innerHTML = `
+          <div class="info">
+            <h3>${app.name}${app.badge ? '<span class="badge">' + app.badge + '</span>' : ''}</h3>
+            <p class="summary">${app.summary}</p>
+          </div>
+          <button class="preview" type="button" aria-haspopup="dialog" aria-label="${app.name}の画面を拡大" style="--size:${size}%;--x:-${x}%;--y:-${y}%">
+            <img src="${src}" loading="lazy" decoding="async" alt="${app.shots[index][1]}">
+          </button>
+          <div class="actions">
+            <a class="btn primary" href="${app.app}" target="_blank" rel="noopener" aria-label="${app.name}を開く（新しいタブ）">開く ${external}</a>
+            <button class="btn more" aria-haspopup="dialog" aria-label="${app.name}の画面・使い方">画面・使い方</button>
+          </div>
+          ${app.sample ? `<div class="tools">
+            <a href="${app.sample}" target="_blank" rel="noopener">サンプル版 ↗</a>
+            <a href="${app.guide}" target="_blank" rel="noopener">使い方ガイド ↗</a>
+          </div>` : ''}`;
+        for (const button of card.querySelectorAll('button')) {
+          button.addEventListener('click', () => showDetails(app, index, button));
+        }
+        list.append(card);
+        const terms = normalize([app.name, app.summary, app.words, group.title, group.label].join(' '));
+        rows.push({card, category:group.key, terms});
+      }
+      main.append(section);
+    });
 
-        const mainBtn = document.createElement('button');
-        mainBtn.type = 'button';
-        mainBtn.className = 'card-main';
-        mainBtn.setAttribute('aria-label', `${app.name}の画面を大きく表示`);
-        const mainImg = document.createElement('img');
-        mainImg.src = app.shots[0][0];
-        mainImg.alt = app.shots[0][1];
-        mainImg.loading = 'lazy';
-        mainBtn.appendChild(mainImg);
-        mainBtn.addEventListener('click', () => {
-          lbShots = app.shots; lbName = app.name;
-          lbIdx = Number(mainBtn.dataset.idx || 0);
-          showLb(); lb.showModal();
-        });
-        li.appendChild(mainBtn);
+    function filter() {
+      const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const row of rows) {
+        row.card.hidden = (category !== 'all' && category !== row.category) ||
+          !words.every(word => row.terms.includes(word));
+        if (!row.card.hidden) count++;
+      }
+      for (const section of main.children) {
+        section.hidden = !section.querySelector('.card:not([hidden])');
+      }
+      for (const button of filters.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.key === category));
+      }
+      clear.hidden = !words.length && category === 'all';
+      $('#result').textContent = clear.hidden ? '' : count + '件のアプリ';
+      $('.empty').hidden = count > 0;
+      // Keep the current entry on reload / Back, without recording search terms in URLs.
+      try { history.replaceState({category, query:query.value}, ''); } catch {}
+    }
+    clear.addEventListener('click', () => {
+      category = 'all';
+      query.value = '';
+      filter();
+      query.focus();
+    });
+    query.addEventListener('input', filter);
+    $('.search').hidden = filters.hidden = false;
+    filter();
 
-        const thumbs = document.createElement('ul');
-        thumbs.className = 'thumbs';
-        app.shots.forEach(([src, alt], i) => {
-          const t = document.createElement('li');
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.setAttribute('aria-label', `${app.name}の写真${i + 1}を表示`);
-          b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-          const im = document.createElement('img');
-          im.src = src; im.alt = alt; im.loading = 'lazy';
-          b.appendChild(im);
-          b.addEventListener('click', () => {
-            mainImg.src = src; mainImg.alt = alt;
-            mainBtn.dataset.idx = i;
-            thumbs.querySelectorAll('button').forEach(x => x.setAttribute('aria-current', 'false'));
-            b.setAttribute('aria-current', 'true');
-          });
-          t.appendChild(b);
-          thumbs.appendChild(t);
-        });
-        li.appendChild(thumbs);
-
-        const body = document.createElement('div');
-        body.className = 'card-body';
-        body.innerHTML = `
-          <h3>${app.name}</h3>
-          <p class="desc">${app.desc}</p>
-          <ul class="tags">${app.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-          <div class="card-links">
-            ${app.links
-              ? app.links.map(l => `<a class="btn-open btn-flex" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')
-            : `<a class="btn-open" href="${app.app}" target="_blank" rel="noopener">アプリを開く</a>
-            ${app.sample ? `<a class="btn-gh" href="${app.sample}" target="_blank" rel="noopener">サンプル版</a>` : ''}
-            ${app.proto ? `<a class="btn-gh" href="${app.proto}" target="_blank" rel="noopener">試作版サンプル</a>` : ''}
-            ${app.guide ? `<a class="btn-gh" href="${app.guide}" target="_blank" rel="noopener">使い方ガイド</a>` : ''}`}
-          </div>`;
-        li.appendChild(body);
-        ul.appendChild(li);
-      });
-
-      section.appendChild(ul);
-      main.appendChild(section);
+    let current, position, trigger;
+    function showDetails(app, index, opener) {
+      current = app;
+      position = index;
+      trigger = opener;
+      $('#title').textContent = app.name;
+      $('.details').textContent = app.desc;
+      $('.dialog-open').href = app.app;
+      showShot(0);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    function showShot(step) {
+      const shots = current.shots;
+      position = (position + step + shots.length) % shots.length;
+      const [src, alt] = shots[position];
+      const image = $('.gallery img');
+      image.alt = alt;
+      image.src = src;
+      $('.gallery').href = src;
+      $('#progress').textContent = (position + 1) + ' / ' + shots.length;
+      $('figcaption').textContent = alt;
+    }
+    $('#prev').addEventListener('click', () => showShot(-1));
+    $('#next').addEventListener('click', () => showShot(1));
+    $('#close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => trigger?.focus({preventScroll:true}));
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+    dialog.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        showShot(e.key === 'ArrowLeft' ? -1 : 1);
+      }
     });
   </script>
 </body>
